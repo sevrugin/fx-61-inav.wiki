@@ -1,7 +1,7 @@
 1. Connect AT9S to computer via USB cable and switch on your AT9S
-`$ lsusb | grep 0483:df12`
+```$ lsusb | grep 0483:df12```
 if you see output like
-`Bus 001 Device 065: ID 0483:df12 STMicroelectronics`
+```Bus 001 Device 065: ID 0483:df12 STMicroelectronics```
 go next
 
 2. Install the `dfu-util` tools from github!
@@ -13,9 +13,10 @@ cd dfu-util-dfu-util/
 make
 ```
 Next you can run `$ sudo make install` or use `dfu-utils` from the `src` directory. I prefer to use a local copy
-`cd src`
+```$ cd src```
 
-3. `$ sudo ./dfu-util --list`
+3. Show list of DFU devices
+```$ sudo ./dfu-util --list```
 you should see next output
 ```
 Found DFU: [0483:df12] ver=0200, devnum=65, cfg=1, intf=0, path="1-4", alt=1, name="@SPI Flash : M25P64/0x00000000/128*64Kg", serial="56FD636E3637"
@@ -25,7 +26,7 @@ Found DFU: [0483:df12] ver=0200, devnum=65, cfg=1, intf=0, path="1-4", alt=0, na
 4. Now you can download a firmware from `http://www.radiolink.com.cn/doce/at9upgrade.html`
 
 5. Now we are able to download the new firmware
-`sudo ./dfu-util -a 0 -D ../../AT9\(AT9S\)_RadioLink_DFU_V1_7_8\(AT12S\)_a36f.dfu`
+```sudo ./dfu-util -a 0 -D ../../AT9\(AT9S\)_RadioLink_DFU_V1_7_8\(AT12S\)_a36f.dfu```
 success output should be like this
 ```
 Match vendor ID from file: 0483
@@ -49,6 +50,6 @@ Download done.
 done parsing DfuSe file
 ```
 
-6. Switch off the Radiolink and remove USB cable
+6. Switch off the Radiolink and remove a USB cable
 
 7. New firmware version is ready to use. Enjoy =)
